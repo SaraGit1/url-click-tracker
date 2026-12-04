@@ -1,4 +1,5 @@
 import { getAllClicks } from '@/lib/db';
+import { formatIsraelTime } from '@/lib/time';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -87,7 +88,7 @@ export default async function AdminPage({
           <table>
             <thead>
               <tr>
-                <th>Time (UTC)</th>
+                <th>Time (Asia/Jerusalem)</th>
                 <th>ID</th>
                 <th>IP</th>
                 <th>User Agent</th>
@@ -97,7 +98,7 @@ export default async function AdminPage({
             <tbody>
               {sorted.slice(0, 200).map((c, i) => (
                 <tr key={i}>
-                  <td>{c.timestamp}</td>
+                  <td>{formatIsraelTime(c.timestamp)}</td>
                   <td>
                     <code>{c.id}</code>
                   </td>

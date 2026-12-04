@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { getAllClicks } from '@/lib/db';
+import { formatIsraelTime } from '@/lib/time';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,10 +24,19 @@ export async function GET(req: NextRequest) {
     (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
   );
 
-  const header = 'timestamp,id,ip,user_agent,referer\n';
+  const header = 'time_israel,timestamp_utc,id,ip,user_agent,referer\n';
   const rows = sorted
     .map((c) =>
-      [c.timestamp, c.id, c.ip, c.userAgent, c.referer].map(csvEscape).join(',')
+      [
+        formatIsraelTime(c.timestamp),
+        c.timestamp,
+        c.id,
+        c.ip,
+        c.userAgent,
+        c.referer,
+      ]
+        .map(csvEscape)
+        .join(',')
     )
     .join('\n');
 
